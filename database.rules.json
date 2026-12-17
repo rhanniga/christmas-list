@@ -1,0 +1,13 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "claimed": {
+      ".read": true,
+      "$id": {
+        ".write": "$id.matches(/^[a-z0-9-]{1,40}$/)",
+        ".validate": "newData.isBoolean() && newData.val() === true"
+      }
+    }
+  }
+}
