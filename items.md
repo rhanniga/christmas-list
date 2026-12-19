@@ -1,0 +1,7 @@
+- golel escher bach (paperback)
+- toto bidet (https://a.co/d/0ejB4817)
+- 2 8 TB hard drives (https://www.microcenter.com/product/712828/seagate-barracuda-8tb-5400-rpm-sata-iii-6gb-s-35-internal-smr-hard-drive)
+- GameSir - G8 SE USB-C Mobile Game Controller (https://www.bestbuy.com/product/gamesir-g8-se-usb-c-mobile-game-controller-hall-effect-sticks-triggers-2-remappable-back-buttons-ios-android-iphone-ipad-black/J3R85HZRZQ/sku/6675169?utm_source=feed&extStoreId=1153&ref=212&loc=24652141918&gclsrc=aw.ds&gad_source=1&gad_campaignid=24652141918&gclid=Cj0KCQiA0JPZBhDlARIsABD51_EuRTgJRNrmvaUxQrbdy8xqFD_aKtoe-N-XlZRiDA8bJlfMwLzP9DUaAvqKEALw_wcB)
+- Sennheiser HD 650: https://a.co/d/04paeQmN
+- UGREEN NAS DXP4800 Pro: https://a.co/d/0ay8HH96
+- 
