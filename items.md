@@ -4,4 +4,27 @@
 - GameSir - G8 SE USB-C Mobile Game Controller (https://www.bestbuy.com/product/gamesir-g8-se-usb-c-mobile-game-controller-hall-effect-sticks-triggers-2-remappable-back-buttons-ios-android-iphone-ipad-black/J3R85HZRZQ/sku/6675169?utm_source=feed&extStoreId=1153&ref=212&loc=24652141918&gclsrc=aw.ds&gad_source=1&gad_campaignid=24652141918&gclid=Cj0KCQiA0JPZBhDlARIsABD51_EuRTgJRNrmvaUxQrbdy8xqFD_aKtoe-N-XlZRiDA8bJlfMwLzP9DUaAvqKEALw_wcB)
 - Sennheiser HD 650: https://a.co/d/04paeQmN
 - UGREEN NAS DXP4800 Pro: https://a.co/d/0ay8HH96
-- 
+- anbernic RG rotate (aluminum): https://anbernic.com/products/rg-rotate
+- Odin 3 portal (cold grey): https://www.ayntec.com/products/odin3-portal?variant=50552313413824
+- retroid pocket duo (16 bit or GC): https://www.goretroid.com/products/retroid-pocket-duo-handheld
+- apple tv 4th gen (https://a.co/d/07hepMtF)
+- linsoul SMSL AO300 PRO: https://www.linsoul.com/products/smsl-ao300-pro?variant=47469482279129&country=US&currency=USD&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic
+- FOSI K7: https://a.co/d/08WtPSDK
+- Polk bookshelf speakers: https://a.co/d/07BAeqLQ
+- Jean Paul AS-400 Alto Saxophone: https://audioinclined.com/products/jean-paul-as-400-student-alto-saxophone?variant=44696469635230&country=US&currency=USD&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic
+- reolink doorbell cam: https://a.co/d/0hKyk4sm
+- XTEINK X4 Pro ereader: https://a.co/d/0iw7etOQ
+- iphone 17 pro max screen protector: https://a.co/d/02ru2NFT
+- iphone 17 pro max dbrand mnml case (tan): https://www.bestbuy.com/product/dbrand-mnml-case-with-magsafe-for-apple-iphone-18-pro-max-iphone-17-pro-max-tan/J89GJY78PW
+- airpods dbrand mnml case (tan): https://www.bestbuy.com/product/dbrand-mnml-case-for-apple-airpods-pro-3-tan/J89GJY78Q9
+- some minimalist/ridge-like wallet
+- micro fiber cloths: https://a.co/d/08iSeXkq
+- screen cleaner wipes: https://a.co/d/0eZphJYS
+- hisense e7 50 inch: https://a.co/d/0bZkZGpA
+- Motorola Signature 27: https://a.co/d/0huPpojD
+- ocarina of time remake (switch 2)
+- clorox wipes: https://a.co/d/0hp0TAg5
+- six math essentials (hardcover): https://a.co/d/0geymDyu
+- ASUS tandem oled dual mode monitor: https://www.microcenter.com/product/715025/asus-rog-pg32ucwm-315-4k-uhd-(3840-x-2160)-240hz-oled-gaming-monitor
+- 4 bed 2 bath house in Windsor: https://www.zillow.com/homedetails/9847-Childress-Dr-Austin-TX-78753/29425809_zpid/
+- world peace

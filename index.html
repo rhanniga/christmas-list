@@ -6,194 +6,47 @@
 <title>Ryan's Christmas List</title>
 <meta name="description" content="Ryan's Christmas wish list. Check off what you're getting so nobody doubles up!">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --red: #c8283c;
-    --red-dark: #93162a;
-    --green: #2a7a4f;
-    --green-dark: #0e2d1f;
-    --cream: #fffaf0;
-    --paper: #fdf3e1;
-    --gold: #e9b44c;
-    --ink: #3a2a24;
-    --muted: #8a7a70;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    font-family: "Nunito", system-ui, sans-serif;
-    color: var(--ink);
-    min-height: 100vh;
-    overflow-x: hidden;
-    background:
-      radial-gradient(ellipse at 50% -10%, #2f6b4a 0%, transparent 60%),
-      linear-gradient(180deg, #164430 0%, var(--green-dark) 100%);
-    background-attachment: fixed;
-  }
-
-  /* ---------- snow ---------- */
-  .snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-  .flake {
-    position: absolute; top: -2rem; color: #fff; opacity: .85;
-    animation: fall linear infinite;
-    text-shadow: 0 0 6px rgba(255,255,255,.6);
-  }
-  @keyframes fall {
-    to { transform: translate(var(--drift), 110vh) rotate(360deg); }
-  }
-
-  /* ---------- string lights ---------- */
-  .lights {
-    position: relative; z-index: 1;
-    display: flex; justify-content: space-around;
-    padding: 0 .5rem; height: 42px; margin-bottom: -10px;
-  }
-  .lights::before {
-    content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 18px;
-    border-bottom: 2px solid #0b1f15; border-radius: 0 0 50% 50% / 0 0 100% 100%;
-  }
-  .bulb {
-    position: relative; top: 16px; width: 12px; height: 20px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-    background: var(--c); box-shadow: 0 4px 16px 2px var(--c);
-    animation: twinkle 1.6s ease-in-out infinite alternate;
-    animation-delay: var(--d);
-  }
-  .bulb::before {
-    content: ""; position: absolute; top: -5px; left: 3px; width: 6px; height: 6px;
-    background: #2a2a2a; border-radius: 2px;
-  }
-  @keyframes twinkle { from { opacity: 1; } to { opacity: .35; box-shadow: none; } }
-
-  /* ---------- layout ---------- */
-  main { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
-
-  header { text-align: center; color: var(--cream); margin: 1.5rem 0 1.75rem; }
-  h1 {
-    font-family: "Mountains of Christmas", cursive;
-    font-size: clamp(2.6rem, 9vw, 4rem); line-height: 1; margin: 0 0 .5rem;
-    text-shadow: 0 3px 0 var(--red-dark), 0 6px 18px rgba(0,0,0,.35);
-  }
-  header p { margin: 0 auto; max-width: 30rem; opacity: .9; font-size: 1.02rem; }
-
-  .progress {
-    margin: 1.25rem auto 0; max-width: 22rem;
-    background: rgba(255,255,255,.12); border-radius: 999px; height: 14px; overflow: hidden;
-    border: 1px solid rgba(255,255,255,.18);
-  }
-  .progress > div {
-    height: 100%; width: 0%;
-    background: repeating-linear-gradient(-45deg, var(--red) 0 10px, #fff 10px 20px);
-    transition: width .5s ease;
-  }
-  .count { margin-top: .5rem; font-weight: 600; font-size: .92rem; opacity: .85; }
-
-  .banner {
-    background: var(--gold); color: var(--ink); border-radius: 12px; padding: .7rem 1rem;
-    font-weight: 600; font-size: .92rem; margin-bottom: 1rem; text-align: center;
-    box-shadow: 0 6px 18px rgba(0,0,0,.25);
-  }
-  .banner[hidden] { display: none; }
-
-  /* ---------- gift cards ---------- */
-  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .9rem; }
-  .gift {
-    position: relative; background: var(--cream); border-radius: 16px;
-    box-shadow: 0 8px 22px rgba(0,0,0,.28);
-    transition: transform .2s ease, background .3s ease, opacity .3s ease;
-    overflow: hidden;
-  }
-  .gift::before {               /* ribbon */
-    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px;
-    background: repeating-linear-gradient(180deg, var(--red) 0 14px, var(--green) 14px 28px);
-    transition: background .3s ease;
-  }
-  .gift:hover { transform: translateY(-2px) rotate(-.3deg); }
-  .gift label {
-    display: flex; gap: 1rem; align-items: flex-start;
-    padding: 1rem 1.1rem 1rem 1.6rem; cursor: pointer;
-  }
-
-  .gift input { position: absolute; opacity: 0; pointer-events: none; }
-  .box {
-    flex: none; width: 34px; height: 34px; border-radius: 10px; margin-top: 2px;
-    border: 3px solid var(--red); background: #fff;
-    display: grid; place-items: center; font-size: 1.1rem;
-    transition: background .2s ease, border-color .2s ease, transform .15s ease;
-  }
-  .box::after { content: ""; }
-  .gift input:focus-visible + .box { outline: 3px solid var(--gold); outline-offset: 2px; }
-  .gift label:active .box { transform: scale(.9); }
-
-  .body { flex: 1; min-width: 0; }
-  .title-row { display: flex; gap: .5rem; align-items: baseline; flex-wrap: wrap; }
-  .name { font-weight: 800; font-size: 1.12rem; }
-  .price { font-size: .85rem; color: var(--green); font-weight: 700; }
-  .note { margin: .25rem 0 0; color: var(--muted); font-size: .93rem; }
-  .link {
-    display: inline-block; margin-top: .45rem; font-size: .88rem; font-weight: 700;
-    color: var(--red); text-decoration: none; border-bottom: 2px dotted currentColor;
-  }
-  .link:hover { color: var(--red-dark); }
-
-  .stamp {
-    position: absolute; right: .9rem; top: 50%; transform: translateY(-50%) rotate(-8deg) scale(.6);
-    font-family: "Mountains of Christmas", cursive; font-size: 1.35rem; color: var(--green);
-    border: 3px solid var(--green); border-radius: 10px; padding: .05rem .55rem;
-    opacity: 0; transition: opacity .25s ease, transform .3s cubic-bezier(.2,1.6,.4,1);
-    background: rgba(255,250,240,.85); pointer-events: none;
-  }
-
-  /* claimed state */
-  .gift.claimed { background: var(--paper); }
-  .gift.claimed::before { background: var(--gold); }
-  .gift.claimed .box { background: var(--green); border-color: var(--green); }
-  .gift.claimed .box::after { content: "✓"; color: #fff; font-weight: 800; }
-  .gift.claimed .name { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; color: var(--muted); }
-  .gift.claimed .note, .gift.claimed .price { opacity: .6; }
-  .gift.claimed .stamp { opacity: 1; transform: translateY(-50%) rotate(-8deg) scale(1); }
-
-  /* no-peek mode (for the list owner) */
-  body.nopeek .gift.claimed { background: var(--cream); }
-  body.nopeek .gift.claimed::before { background: repeating-linear-gradient(180deg, var(--red) 0 14px, var(--green) 14px 28px); }
-  body.nopeek .gift.claimed .box { background: #fff; border-color: var(--red); }
-  body.nopeek .gift.claimed .box::after { content: ""; }
-  body.nopeek .gift.claimed .name { text-decoration: none; color: var(--ink); }
-  body.nopeek .gift.claimed .note, body.nopeek .gift.claimed .price { opacity: 1; }
-  body.nopeek .stamp, body.nopeek .progress, body.nopeek .count { display: none; }
-  body.nopeek .gift label { cursor: default; }
-
-  footer { text-align: center; color: var(--cream); opacity: .7; font-size: .85rem; margin-top: 2rem; }
-  footer a { color: inherit; }
-
-  .pop { animation: pop .45s ease; }
-  @keyframes pop { 40% { transform: scale(1.03) rotate(.6deg); } }
-
-  @media (prefers-reduced-motion: reduce) {
-    .flake, .bulb, .pop { animation: none !important; }
-    .snow { display: none; }
-  }
-</style>
+<link rel="preload" href="fonts/Jersey10-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="list.css">
+<script defer src="rooftops.js"></script>
 </head>
 <body>
-  <div class="snow" aria-hidden="true"></div>
-  <div class="lights" aria-hidden="true"></div>
-
+  <canvas id="village" aria-hidden="true"></canvas>
+  <div class="controls" hidden>
+    <button id="change-scene" type="button" aria-label="Change village" title="Change village">
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path fill="currentColor" fill-rule="evenodd" d="M3 1h10v2h2v10h-2v2H3v-2H1V3h2z M4 4v2h2V4z M10 4v2h2V4z M7 7v2h2V7z M4 10v2h2v-2z M10 10v2h2v-2z"/>
+      </svg>
+    </button>
+    <button id="motion" type="button" aria-label="Pause animation" title="Pause animation">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+        <path class="pause" d="M3 2h4v12H3z M9 2h4v12H9z"/>
+        <path class="play" d="M4 1h2v2h3v2h3v2h2v2h-2v2H9v2H6v2H4z"/>
+      </svg>
+    </button>
+  </div>
+  <header>
+    <h1>Ryan's Christmas List</h1>
+  </header>
   <main>
-    <header>
-      <h1>Ryan's Christmas List</h1>
-      <p>Check off anything you're getting so nobody doubles up. It updates for everyone right away. 🎅</p>
-      <div class="progress" aria-hidden="true"><div id="bar"></div></div>
-      <div class="count" id="count" aria-live="polite"></div>
-    </header>
-
-    <div class="banner" id="banner" hidden></div>
-
-    <ul id="list"></ul>
-
-    <footer>Made with 🎄 &amp; cocoa · <a href="https://hannigan.sh">hannigan.sh</a></footer>
+    <div class="paper">
+      <div class="summary">
+        <svg class="present" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true">
+          <path fill="#53223a" d="M4 1h4v1h1v1h2V2h1V1h4v1h1v3h-1v1h3v6h-1v7H2v-7H1V6h3V5H3V2h1z"/>
+          <path fill="#ffbd39" d="M4 2h4v1h1v3H5V5H4z M16 2h-4v1h-1v3h4V5h1z"/>
+          <path fill="#b43738" d="M5 3h2v1h1v1H6V4H5z M15 3h-2v1h-1v1h2V4h1z"/>
+          <path fill="#ec3948" d="M2 7h16v4H2z M3 12h14v6H3z"/>
+          <path fill="#ab213d" d="M3 12h14v1H3z M15 13h2v5h-2z M16 7h2v4h-2z"/>
+          <path fill="#ffcf3e" d="M8 7h4v4H8z M8 12h4v6H8z"/>
+          <path fill="#fff39c" d="M2 7h14v1H2z M8 13h1v5H8z"/>
+        </svg>
+        <div id="count" aria-live="polite"></div>
+        <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+      </div>
+      <div id="banner" role="status" hidden></div>
+      <div id="list"></div>
+    </div>
+    <footer>Made with cocoa &amp; Christmas cheer · <a href="https://hannigan.sh">hannigan.sh</a></footer>
   </main>
 
 <script type="module">
@@ -201,27 +54,54 @@
      1) EDIT YOUR LIST HERE
         id    – unique, lowercase letters/numbers/dashes (used as the sync key;
                 don't change it after people start checking things off)
+        tier  – 1, 2 or 3 hearts (how much you love me): ♥ ≤ $50, ♥♥ $51–$300, ♥♥♥ $300+
         name  – required
         note, price, link – optional
      ================================================================ */
   const ITEMS = [
-    { id: "bidet",     name: "Moderately nice bidet",        note: "Size L, the more festive the better", price: "$15" },
-    { id: "geb",   name: "Gödel, Escher, Bach",      note: "Paperback book, can probably get at any book store",            price: "$20" },
-    { id: "board-game",     name: "A new board game",        note: "Something good for 2 to 4 players",   price: "$40" },
-    { id: "hoodie",         name: "Comfy hoodie",            note: "Size L, dark green or navy",          price: "$50" },
-    { id: "book",           name: "A book you loved this year", note: "Surprise me!" },
-    { id: "example-link",   name: "Example item with a link", note: "Replace me", price: "$25", link: "https://example.com" },
+    { id: "geb", tier: 1,          name: "Gödel, Escher, Bach",                 note: "Douglas Hofstadter. Paperback; any bookstore should have it", price: "$26" },
+    { id: "bidet", tier: 3,        name: "TOTO Washlet C5 Bidet Seat",          note: "Elongated, Cotton White (SW3084#01)", price: "$469", link: "https://a.co/d/0ejB4817" },
+    { id: "hdd-8tb", tier: 3,      name: "Seagate BarraCuda 8TB Hard Drive ×2", note: "3.5\" internal, 5400 RPM. Looking for two", price: "$280 each", link: "https://www.microcenter.com/product/712828/seagate-barracuda-8tb-5400-rpm-sata-iii-6gb-s-35-internal-smr-hard-drive" },
+    { id: "gamesir-g8se", tier: 1, name: "GameSir G8 SE Mobile Controller",     note: "USB-C, black. Hall effect sticks and triggers", price: "$50", link: "https://www.bestbuy.com/product/gamesir-g8-se-usb-c-mobile-game-controller-hall-effect-sticks-triggers-2-remappable-back-buttons-ios-android-iphone-ipad-black/J3R85HZRZQ/sku/6675169" },
+    { id: "hd650", tier: 2,        name: "Sennheiser HD 650 Headphones",        note: "Open-back wired headphones", price: "~$300", link: "https://a.co/d/04paeQmN" },
+    { id: "ugreen-nas", tier: 3,   name: "UGREEN NASync DXP4800 Pro",           note: "4-bay NAS (diskless)", price: "~$640", link: "https://a.co/d/0ay8HH96" },
+    { id: "rg-rotate", tier: 2,    name: "Anbernic RG Rotate",                  note: "Aluminum version (Aurora Silver)", price: "$80", link: "https://anbernic.com/products/rg-rotate" },
+    { id: "odin3-portal", tier: 3, name: "AYN Odin 3 Portal",                   note: "Cold Grey", price: "$549", link: "https://www.ayntec.com/products/odin3-portal?variant=50552313413824" },
+    { id: "rp-duo", tier: 2,       name: "Retroid Pocket Duo",                  note: "16 Bit or GC edition", price: "$269", link: "https://www.goretroid.com/products/retroid-pocket-duo-handheld" },
+    { id: "apple-tv", tier: 2,     name: "Apple TV 4K (4th Gen)",               link: "https://a.co/d/07hepMtF" },
+    { id: "smsl-ao300", tier: 2,   name: "SMSL AO300 Pro",                      note: "DAC / amplifier, from Linsoul", price: "$279", link: "https://www.linsoul.com/products/smsl-ao300-pro?variant=47469482279129" },
+    { id: "fosi-k7", tier: 2,      name: "Fosi Audio K7",                       note: "DAC / headphone amp", price: "~$200", link: "https://a.co/d/08WtPSDK" },
+    { id: "polk-xt15", tier: 2,    name: "Polk Monitor XT15 Bookshelf Speakers", note: "Pair", price: "~$149", link: "https://a.co/d/07BAeqLQ" },
+    { id: "alto-sax", tier: 3,     name: "Jean Paul AS-400 Alto Saxophone",     note: "Student alto sax", price: "$600", link: "https://audioinclined.com/products/jean-paul-as-400-student-alto-saxophone?variant=44696469635230" },
+    { id: "reolink-bell", tier: 2, name: "Reolink Video Doorbell",              link: "https://a.co/d/0hKyk4sm" },
+    { id: "xteink-x4pro", tier: 2, name: "Xteink X4 Pro E-Reader",              note: "Pocket-sized e-reader", price: "$99", link: "https://a.co/d/0iw7etOQ" },
+    { id: "screen-prot", tier: 1,  name: "iPhone 17 Pro Max Screen Protector",  link: "https://a.co/d/02ru2NFT" },
+    { id: "dbrand-phone", tier: 1, name: "dbrand MNML Case for iPhone 17 Pro Max", note: "Tan, with MagSafe", price: "$40", link: "https://www.bestbuy.com/product/dbrand-mnml-case-with-magsafe-for-apple-iphone-18-pro-max-iphone-17-pro-max-tan/J89GJY78PW" },
+    { id: "dbrand-pods", tier: 1,  name: "dbrand MNML Case for AirPods Pro 3",  note: "Tan", price: "$30", link: "https://www.bestbuy.com/product/dbrand-mnml-case-for-apple-airpods-pro-3-tan/J89GJY78Q9" },
+    { id: "wallet", tier: 2,       name: "Minimalist Wallet",                   note: "Something slim like a Ridge wallet", price: "$30–$100" },
+    { id: "microfiber", tier: 1,   name: "Microfiber Cloths",                   link: "https://a.co/d/08iSeXkq" },
+    { id: "screen-wipes", tier: 1, name: "Screen Cleaning Wipes",               link: "https://a.co/d/0eZphJYS" },
+    { id: "hisense-e7", tier: 3,   name: "Hisense 50\" E7 TV",                  note: "50-inch 4K", price: "~$400", link: "https://a.co/d/0bZkZGpA" },
+    { id: "moto-sig27", tier: 3,   name: "Motorola Signature 27",               note: "Phone, 12GB / 512GB unlocked", price: "$1,600", link: "https://a.co/d/0huPpojD" },
+    { id: "oot-remake", tier: 2,   name: "Zelda: Ocarina of Time Remake",       note: "Nintendo Switch 2", price: "$70" },
+    { id: "clorox", tier: 1,       name: "Clorox Disinfecting Wipes",           link: "https://a.co/d/0hp0TAg5" },
+    { id: "six-math", tier: 1,     name: "Six Math Essentials",                 note: "Terence Tao. Hardcover", price: "$26", link: "https://a.co/d/0geymDyu" },
+    { id: "asus-pg32ucwm", tier: 3, name: "ASUS ROG Swift OLED PG32UCWM",       note: "32\" 4K 240Hz / 1080p 480Hz dual-mode tandem OLED monitor", price: "~$1,400", link: "https://www.microcenter.com/product/715025/asus-rog-pg32ucwm-315-4k-uhd-(3840-x-2160)-240hz-oled-gaming-monitor" },
+    { id: "house", tier: 3,        name: "A 4 Bed / 2 Bath House in Windsor",   note: "Just this one, please", link: "https://www.zillow.com/homedetails/9847-Childress-Dr-Austin-TX-78753/29425809_zpid/" },
+    { id: "world-peace", tier: 3,  name: "World Peace",                         price: "Priceless" },
   ];
 
   /* ================================================================
-     2) PASTE YOUR FIREBASE WEB CONFIG HERE (see README)
+     2) FIREBASE WEB CONFIG (see README)
      ================================================================ */
   const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "YOUR_PROJECT.firebaseapp.com",
-    databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-    projectId: "YOUR_PROJECT",
-    appId: "YOUR_APP_ID",
+    apiKey: "AIzaSyCsZxB8ZOvvrSguE_7Gd1cds6K5zbft8eg",
+    authDomain: "christmas-list-31f09.firebaseapp.com",
+    databaseURL: "https://christmas-list-31f09-default-rtdb.firebaseio.com",
+    projectId: "christmas-list-31f09",
+    storageBucket: "christmas-list-31f09.firebasestorage.app",
+    messagingSenderId: "567165445099",
+    appId: "1:567165445099:web:1865368820b8322c08afae",
   };
 
   /* ---------------------------------------------------------------- */
@@ -244,6 +124,33 @@
   function showBanner(msg) { $banner.textContent = msg; $banner.hidden = false; }
 
   // ---------- render ----------
+  const TIERS = [
+    { tier: 1, label: "I'll love you",          range: "Up to $50" },
+    { tier: 2, label: "I'll really love you",   range: "$50 – $300" },
+    { tier: 3, label: "I'll love you forever",  range: "$300+" },
+  ];
+  const heart = `<svg viewBox="0 0 13 12" shape-rendering="crispEdges">
+    <path fill="#431e38" d="M2 0h3v1h1v1h1V1h1V0h3v1h1v1h1v4h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v-1H5v-1H4V9H3V8H2V7H1V6H0V2h1V1h1z"/>
+    <path fill="#fa4354" d="M2 1h3v1h1v1h1V2h1V1h3v1h1v4h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9H4V8H3V7H2V6H1V2h1z"/>
+    <path fill="#ba213e" d="M11 3h1v3h-1v1h-1v1H9v1H8v1H7v1H6v-1H5V9h2V8h1V7h1V6h1V5h1z"/>
+    <path fill="#fff3d5" d="M2 3h1V2h2v1H4v1H3v1H2z"/>
+  </svg>`;
+  const lists = new Map();
+  for (const t of TIERS) {
+    if (!ITEMS.some(i => i.tier === t.tier)) continue;
+    const sec = document.createElement("section");
+    sec.className = "tier";
+    sec.innerHTML = `
+      <h2><span class="hearts" aria-hidden="true"></span><span class="tier-label"></span><span class="tier-range"></span></h2>
+      <ul></ul>`;
+    sec.querySelector(".hearts").innerHTML = heart.repeat(t.tier);
+    sec.querySelector(".tier-label").textContent = t.label;
+    sec.querySelector(".tier-range").textContent = t.range;
+    sec.querySelector("h2").setAttribute("aria-label", `${t.tier} heart${t.tier > 1 ? "s" : ""}: ${t.label} (${t.range})`);
+    lists.set(t.tier, sec.querySelector("ul"));
+    $list.appendChild(sec);
+  }
+
   const rows = new Map();
   for (const item of ITEMS) {
     const li = document.createElement("li");
@@ -253,11 +160,11 @@
         <input type="checkbox">
         <span class="box" aria-hidden="true"></span>
         <span class="body">
-          <span class="title-row"><span class="name"></span><span class="price"></span></span>
-          <p class="note"></p>
+          <span class="name"></span>
+          <span class="note"></span>
         </span>
-      </label>
-      <span class="stamp" aria-hidden="true">Claimed!</span>`;
+        <span class="price"></span>
+      </label>`;
     li.querySelector(".name").textContent = item.name;
     li.querySelector(".price").textContent = item.price || "";
     const note = li.querySelector(".note");
@@ -265,9 +172,9 @@
     if (item.link) {
       const a = document.createElement("a");
       a.className = "link"; a.href = item.link; a.target = "_blank"; a.rel = "noopener";
-      a.textContent = "See it →";
-      a.addEventListener("click", e => e.stopPropagation());
-      li.querySelector(".body").appendChild(a);
+      a.setAttribute("aria-label", `View ${item.name} in a new tab`);
+      a.innerHTML = `View <svg viewBox="0 0 10 10" aria-hidden="true" fill="currentColor"><path d="M2 0h8v8H8V4H7v1H6v1H5v1H4v1H3v1H2v1H0V8h1V7h1V6h1V5h1V4h1V3h1V2H2z"/></svg>`;
+      li.appendChild(a);
     }
     const cb = li.querySelector("input");
     cb.setAttribute("aria-label", `Mark "${item.name}" as claimed`);
@@ -288,14 +195,15 @@
     });
 
     rows.set(item.id, { li, cb });
-    $list.appendChild(li);
+    (lists.get(item.tier) || lists.get(TIERS[0].tier)).appendChild(li);
   }
 
   function applyRow(id, isClaimed, animate = false) {
     const r = rows.get(id); if (!r) return;
     const was = r.li.classList.contains("claimed");
+    if (noPeek) return;
     r.li.classList.toggle("claimed", isClaimed);
-    r.cb.checked = noPeek ? false : isClaimed;
+    r.cb.checked = isClaimed;
     if (animate || (was !== isClaimed && isClaimed)) {
       r.li.classList.remove("pop"); void r.li.offsetWidth; r.li.classList.add("pop");
     }
@@ -332,7 +240,7 @@
     setClaimed = (id, v) => v ? set(ref(db, `claimed/${id}`), true) : remove(ref(db, `claimed/${id}`));
   } else {
     // Preview mode: saves only in this browser
-    if (!noPeek) showBanner("Preview mode: sync isn't set up yet, so checkmarks only save in this browser.");
+    if (!noPeek) showBanner("Preview mode · Checkmarks are saved only in this browser.");
     try { claimed = JSON.parse(localStorage.getItem("xmas-claimed") || "{}"); } catch { claimed = {}; }
     setClaimed = async (id, v) => {
       if (v) claimed[id] = true; else delete claimed[id];
@@ -342,32 +250,6 @@
     renderAll();
   }
 
-  // ---------- decorations ----------
-  const lights = document.querySelector(".lights");
-  const colors = ["#ff4d5e", "#ffd24d", "#4dd27a", "#4db8ff", "#ff8a3d"];
-  const bulbCount = Math.min(22, Math.max(10, Math.round(innerWidth / 48)));
-  for (let i = 0; i < bulbCount; i++) {
-    const b = document.createElement("span");
-    b.className = "bulb";
-    b.style.setProperty("--c", colors[i % colors.length]);
-    b.style.setProperty("--d", `${(i % 4) * 0.4}s`);
-    lights.appendChild(b);
-  }
-
-  const snow = document.querySelector(".snow");
-  const glyphs = ["❄", "❅", "❆", "•"];
-  for (let i = 0; i < 42; i++) {
-    const f = document.createElement("span");
-    f.className = "flake";
-    f.textContent = glyphs[i % glyphs.length];
-    f.style.left = `${Math.random() * 100}vw`;
-    f.style.fontSize = `${8 + Math.random() * 16}px`;
-    f.style.opacity = (0.4 + Math.random() * 0.6).toFixed(2);
-    f.style.setProperty("--drift", `${(Math.random() - 0.5) * 120}px`);
-    f.style.animationDuration = `${8 + Math.random() * 12}s`;
-    f.style.animationDelay = `${-Math.random() * 20}s`;
-    snow.appendChild(f);
-  }
 </script>
 </body>
 </html>
