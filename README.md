@@ -13,7 +13,7 @@ A Christmas list whose checkboxes sync live for everyone, using GitHub Pages and
 
 ## 2. GitHub Pages
 Each Pages custom domain needs its own repo, so don't put this in the hannigan.sh repo.
-1. Create a new repo, e.g. `christmas-list`, and push `index.html`, `CNAME`, and this README.
+1. Create a new repo, e.g. `christmas-list`, and push `index.html`, `list.css`, `rooftops.js`, the `fonts/` folder, `CNAME`, and this README.
 2. Go to **Settings → Pages → Deploy from branch → main / (root)**.
 3. The custom domain should fill in from `CNAME` as `list.hannigan.sh`.
 
@@ -27,9 +27,11 @@ At your DNS provider for hannigan.sh, add:
 If you use Cloudflare, set it to **DNS only** (grey cloud) until GitHub has issued the certificate. Once the DNS check passes, tick **Enforce HTTPS** in Pages settings.
 
 ## Editing the list
-Edit the `ITEMS` array at the top of the script in `index.html`. Once people have started checking things off, keep each `id` the same, since it's the sync key.
+Edit the `ITEMS` array at the top of the script in `index.html`. Each item has a `tier` (1–3 hearts) that decides which group it shows up in. Once people have started checking things off, keep each `id` the same, since it's the sync key.
 
 ## Tips
+- Refresh or press the die to switch between the neighborhood, alpine village, pagoda village, city, and clockwork village. The last scene is remembered in the current tab to avoid immediate repeats.
+- Press pause to freeze Santa and the snow. If your device requests reduced motion, the scene starts paused.
 - Go to `list.hannigan.sh/#nopeek` to see the list without spoilers about what's been claimed.
 - To reset after Christmas, delete the `claimed` node in the Firebase console.
 - Until the Firebase config is filled in, the page runs in preview mode and saves checkmarks only in your own browser.
